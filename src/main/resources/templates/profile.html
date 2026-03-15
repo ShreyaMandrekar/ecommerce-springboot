@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="base::Layout(~{::section}, 'Profile')">
+
+<section class="min-h-screen bg-slate-50 py-16">
+
+    <div class="max-w-6xl mx-auto px-6">
+
+        
+        <div class="mb-12">
+            <h1 class="text-3xl font-bold text-slate-800">
+                My Profile
+            </h1>
+            <p class="text-sm text-slate-500 mt-2">
+                Manage your account information and saved addresses.
+            </p>
+        </div>
+
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        
+            <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+
+                <h2 class="text-lg font-semibold text-slate-800 mb-8">
+                    Account Information
+                </h2>
+
+                <form th:action="@{/user/profile/update}" method="post">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                       
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Username
+                            </label>
+                            <input type="text"
+                                   name="username"
+                                   th:value="${user.username}"
+                                   class="w-full border border-slate-300 rounded-xl px-4 py-3
+                                          focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                                          transition"
+                                   required />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Email
+                            </label>
+                            <input type="email"
+                                   th:value="${user.email}"
+                                   class="w-full border border-slate-200 bg-slate-100
+                                          rounded-xl px-4 py-3 text-slate-500 cursor-not-allowed"
+                                   disabled />
+                        </div>
+
+                       
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Phone
+                            </label>
+                            <input type="text"
+                                   name="phone"
+                                   th:value="${user.phone}"
+                                   class="w-full border border-slate-300 rounded-xl px-4 py-3
+                                          focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                                          transition" />
+                        </div>
+
+                       
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Account Status
+                            </label>
+                            <input type="text"
+                                   th:value="${user.status}"
+                                   class="w-full border border-slate-200 bg-slate-100
+                                          rounded-xl px-4 py-3 text-slate-500"
+                                   disabled />
+                        </div>
+
+                    </div>
+
+                   
+                    <div class="mt-10">
+                        <button type="submit"
+                                class="px-8 py-3 bg-indigo-600 text-white text-sm font-semibold
+                                       rounded-xl hover:bg-indigo-700 transition duration-200
+                                       shadow-sm">
+                            Update Profile
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+           
+            <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+
+                <h2 class="text-lg font-semibold text-slate-800 mb-6">
+                    Saved Addresses
+                </h2>
+
+             
+                <div th:if="${addresses.isEmpty()}"
+                     class="text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300
+                            rounded-xl p-6 text-center">
+                    No addresses added yet.
+                </div>
+
+                
+                <div th:each="addr : ${addresses}"
+                     class="border border-slate-200 rounded-xl p-5 mb-4
+                            hover:shadow-md transition">
+
+                    <p class="font-semibold text-slate-800"
+                       th:text="${addr.fullName}"></p>
+
+                    <p class="text-sm text-slate-600 mt-1"
+                       th:text="${addr.fullAddress}"></p>
+
+                    <p class="text-sm text-slate-500 mt-2">
+                        📞 <span th:text="${addr.phone}"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</html>

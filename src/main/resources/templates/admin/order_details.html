@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+th:replace="admin/baseadmin :: layout(~{::section})">
+<head>
+    <title>Order Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+<section>
+<div class="max-w-5xl mx-auto bg-white p-6 rounded shadow">
+
+    <h2 class="text-2xl font-bold mb-4">
+        Order #<span th:text="${order.id}"></span>
+    </h2>
+
+   
+    <div class="mb-4">
+        <p><b>Order Date:</b> <span th:text="${order.createdAt}"></span></p>
+        <p><b>Status:</b> <span th:text="${order.status}"></span></p>
+        <p><b>Payment:</b> <span th:text="${order.paymentMode}"></span>
+            (<span th:text="${order.paymentStatus}"></span>)</p>
+        <p><b>Total Amount:</b> ₹<span th:text="${order.totalAmount}"></span></p>
+    </div>
+
+    
+    <div class="mb-6">
+        <h3 class="font-semibold text-lg mb-2">Delivery Address</h3>
+        <p th:text="${order.address.fullAddress}"></p>
+    </div>
+
+    
+    <table class="w-full border">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 border">Product</th>
+                <th class="p-2 border">Quantity</th>
+                <th class="p-2 border">Unit Price</th>
+                <th class="p-2 border">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${order.items}">
+                <td class="p-2 border" th:text="${item.productName}"></td>
+                <td class="p-2 border" th:text="${item.quantity}"></td>
+                <td class="p-2 border">₹<span th:text="${item.unitPrice}"></span></td>
+                <td class="p-2 border">
+                    ₹<span th:text="${item.unitPrice * item.quantity}"></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-6">
+        <a href="/admin/orders" class="text-blue-600 underline">← Back to Orders</a>
+    </div>
+</section>
+</div>
+
+</body>
+</html>

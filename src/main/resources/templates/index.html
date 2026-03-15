@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/"
+      th:replace="base::Layout(~{::section},'Home')">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50">
+
+<section class="max-w-7xl mx-auto px-6 py-12">
+
+   
+    <div class="mb-20">
+
+        <div class="relative overflow-hidden rounded-3xl
+                    bg-gradient-to-br from-indigo-50 via-white to-indigo-100
+                    border border-indigo-100
+                    p-12 shadow-lg">
+
+            
+            <div class="absolute -top-20 -right-20 w-72 h-72 
+                        bg-indigo-300/20 blur-3xl rounded-full"></div>
+
+            <div class="relative z-10 max-w-3xl">
+
+                <p class="text-sm font-semibold text-indigo-600 mb-3 uppercase tracking-wider">
+                    Limited Time Offer
+                </p>
+
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+                    Upgrade Your Lifestyle With
+                    <span class="text-indigo-600">Premium Picks</span>
+                </h1>
+
+                <p class="text-slate-600 mt-4 text-lg">
+                    Handpicked products. Clean design. Exclusive deals.
+                    Built for people who value quality.
+                </p>
+
+                <div class="mt-8 flex gap-4">
+
+                  
+                    <a href="#products"
+                       class="bg-indigo-600 hover:bg-indigo-700 
+                              text-white px-6 py-3 rounded-xl
+                              font-semibold shadow-md hover:shadow-lg transition">
+                        Shop Now
+                    </a>
+
+                    <a href="/categories"
+                       class="border border-slate-300 hover:bg-slate-100
+                              px-6 py-3 rounded-xl
+                              font-semibold text-slate-700 transition">
+                        Categories
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+   
+    <div id="products" class="flex items-end justify-between mb-10">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-900">
+                Featured Products
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+                Showing <span th:text="${totalItems}"></span> products
+            </p>
+        </div>
+    </div>
+
+
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <div th:each="product : ${products}"
+             class="group bg-white rounded-2xl border border-slate-200
+                    hover:shadow-2xl hover:-translate-y-1
+                    transition-all duration-300 overflow-hidden">
+
+         
+            <div class="h-64 bg-slate-50 flex items-center justify-center relative p-6">
+
+                <img th:src="@{/uploads/products/{img}(img=${product.image})}"
+                     alt="Product Image"
+                     class="h-full object-contain transition duration-300 
+                            group-hover:scale-105">
+
+                <span th:if="${product.stock == 0}"
+                      class="absolute top-4 left-4 bg-red-600 text-white 
+                             text-xs px-3 py-1 rounded-full font-semibold">
+                    Out of Stock
+                </span>
+            </div>
+
+           
+            <div class="px-6 py-5 text-center">
+
+                <h3 class="text-lg font-semibold text-slate-900"
+                    th:text="${product.name}">
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2 h-10 overflow-hidden"
+                   th:text="${product.description}">
+                </p>
+
+             
+                <div class="mt-5">
+                    <span class="text-2xl font-bold text-slate-900">
+                        ₹ <span th:text="${product.price - (product.price * product.discount / 100)}"></span>
+                    </span>
+                </div>
+
+                <div class="text-sm text-emerald-600 font-medium mt-1"
+                     th:if="${product.discount > 0}">
+                    <span class="line-through text-slate-400">
+                        ₹<span th:text="${product.price}"></span>
+                    </span>
+                    <span class="ml-2"
+                          th:text="${product.discount} + '% OFF'"></span>
+                </div>
+            </div>
+
+           
+            <div class="px-6 pb-6 flex gap-3">
+
+                <a th:href="@{/product/{id}(id=${product.id})}"
+                   class="flex-1 text-center border border-slate-300 
+                          text-slate-700 py-2.5 rounded-xl
+                          text-sm font-semibold 
+                          hover:bg-slate-100 transition">
+                    View
+                </a>
+
+                <a th:if="${product.stock > 0}"
+                   th:href="@{/add-to-cart/{id}(id=${product.id})}"
+                   class="flex-1 text-center bg-indigo-600 text-white 
+                          py-2.5 rounded-xl text-sm font-semibold 
+                          shadow-sm hover:bg-indigo-700 
+                          hover:shadow-md transition">
+                    Add
+                </a>
+
+                <button th:if="${product.stock == 0}" disabled
+                        class="flex-1 bg-slate-200 text-slate-500 
+                               py-2.5 rounded-xl text-sm font-semibold">
+                    Sold Out
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+<div th:if="${totalPages > 1}"
+     class="flex justify-center mt-12 space-x-2">
+
+    <a th:if="${currentPage > 0}"
+       th:href="@{/home(page=${currentPage - 1}, keyword=${keyword})}"
+       class="px-4 py-2 border rounded-lg bg-white hover:bg-gray-100">
+        Previous
+    </a>
+
+    <span class="px-4 py-2 font-semibold">
+        Page <span th:text="${currentPage + 1}"></span>
+        of <span th:text="${totalPages}"></span>
+    </span>
+
+    <a th:if="${currentPage < totalPages - 1}"
+       th:href="@{/home(page=${currentPage + 1}, keyword=${keyword})}"
+       class="px-4 py-2 border rounded-lg bg-white hover:bg-gray-100">
+        Next
+    </a>
+
+</div>
+</section>
+
+</body>
+</html>

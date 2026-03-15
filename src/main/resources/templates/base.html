@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/"
+      th:fragment="Layout(content,title)">
+
+<head>
+<meta charset="UTF-8">
+<title th:text="${title} + ' | SwiftCart'">SwiftCart</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+</style>
+
+<script>
+function scrollCategories(amount) {
+    const container = document.getElementById("categoryScroll");
+    container.scrollBy({
+        left: amount,
+        behavior: "smooth"
+    });
+}
+</script>
+
+<style>
+.order-timeline {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding: 0 10px;
+}
+.timeline-track {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #e5e7eb;
+    z-index: 1;
+}
+.timeline-step {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    color: #9ca3af;
+    font-size: 13px;
+}
+.timeline-step .circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.timeline-step.active {
+    color: #16a34a;
+}
+.timeline-step.active .circle {
+    border-color: #16a34a;
+    background: #16a34a;
+    color: #fff;
+}
+.timeline-step.cancelled {
+    color: #dc2626;
+}
+.timeline-step.cancelled .circle {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: white;
+}
+</style>
+
+</head>
+
+<body class="bg-slate-50 flex flex-col min-h-screen">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="sticky top-0 z-50 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+
+           
+            <div class="text-xl font-bold tracking-wide">
+              <a href="/home" class="hover:text-indigo-200 transition">SwiftCart</a>
+            </div>
+
+            
+            <div class="flex items-center space-x-8 text-sm font-medium">
+
+                <a href="/home" class="hover:text-indigo-200 transition">Home</a>
+                <a href="/about" class="hover:text-indigo-200 transition">About</a>
+                <a href="/contact" class="hover:text-indigo-200 transition">Contact</a>
+
+                
+                <a href="/cart"
+                   class="flex items-center gap-1 hover:text-indigo-200 relative">
+                    Cart
+                    <span class="absolute -top-2 -right-3 bg-red-500 text-xs px-1.5 py-0.5 rounded-full"
+                          th:text="${cartCount}">0</span>
+                </a>
+
+                <span class="border-l border-white/30 h-6"></span>
+
+
+                <a th:unless="${username}" href="/login"
+                   class="hover:text-indigo-200">
+                    Login
+                </a>
+
+               
+                <div th:if="${username}" class="relative group">
+                    <button class="flex items-center gap-1 font-semibold hover:text-indigo-200">
+                        <span th:text="${username}">User</span> ⌄
+                    </button>
+
+                    <div class="absolute right-0 mt-2 w-44 bg-white text-slate-700 border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+
+                        <a th:href="@{/user/profile}"
+                           class="block px-4 py-2 text-sm hover:bg-slate-50">
+                            My Profile
+                        </a>
+
+                        <a href="/addresses"
+                           class="block px-4 py-2 text-sm hover:bg-slate-50">
+                            My Addresses
+                        </a>
+
+                        <a th:href="@{/order/my-orders}"
+                           class="block px-4 py-2 text-sm hover:bg-slate-50">
+                            My Orders
+                        </a>
+
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit"
+                                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-50 text-red-600">
+                                Logout
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ================= CATEGORY BAR ================= -->
+<div class="bg-white border-b border-slate-200 sticky top-16 z-40">
+    <div class="max-w-7xl mx-auto px-6">
+       <div class="flex items-center gap-4 py-3 overflow-hidden">
+
+            <!-- CATEGORY PILLS -->
+           <div class="relative flex-1 min-w-0">
+
+   
+    <button type="button"
+            onclick="scrollCategories(-200)"
+            class="absolute left-0 top-1/2 -translate-y-1/2 z-10 
+                   bg-white shadow rounded-full w-7 h-7 flex items-center justify-center">
+        ◀
+    </button>
+
+  
+    <div id="categoryScroll"
+         class="flex gap-3 overflow-x-auto scroll-smooth px-8 no-scrollbar">
+
+        <a href="/home"
+           th:classappend="${selectedCategoryId == 0} ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+           class="px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap">
+            All
+        </a>
+
+        <a th:each="cat : ${categories}"
+           th:href="@{/category/{id}(id=${cat.id})}"
+           th:text="${cat.name}"
+           th:classappend="${selectedCategoryId == cat.id} ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+           class="px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap">
+        </a>
+
+    </div>
+
+   
+    <button type="button"
+            onclick="scrollCategories(200)"
+            class="absolute right-0 top-1/2 -translate-y-1/2 z-10 
+                   bg-white shadow rounded-full w-7 h-7 flex items-center justify-center">
+        ▶
+    </button>
+
+</div>
+
+           
+            <form method="get"
+                  th:action="${selectedCategoryId == 0} ? '/home' : @{/category/{id}(id=${selectedCategoryId})}"
+                  class="relative w-64">
+
+                <input type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Search products..."
+                       class="w-full bg-slate-50 border border-slate-200 rounded-full px-4 py-1.5 text-sm
+                              focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition"/>
+
+                <button type="submit"
+                        class="absolute right-3 top-1.5 text-slate-400">
+                    🔍
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<main class="flex-grow">
+    <section th:replace="${content}"></section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-slate-900 text-slate-300 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="grid grid-cols-4 gap-10">
+
+            <div>
+                <h2 class="text-xl font-bold text-white mb-3">SwiftCart</h2>
+                <p class="text-sm">
+                   Shop Smarter with SwiftCart 
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-3">Company</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/about" class="hover:text-white">About</a></li>
+                    <li><a href="#" class="hover:text-white">Careers</a></li>
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-3">Support</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/contact" class="hover:text-white">Contact</a></li>
+                    <li><a href="#" class="hover:text-white">FAQs</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-3">Contact</h3>
+                <ul class="space-y-2 text-sm">
+                    <li>support@swiftcart.com</li>
+                    <li>+91 98765 43210</li>
+                    <li>India</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-slate-700 mt-10 pt-4 text-center text-sm text-slate-400">
+             © 2026 SwiftCart. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

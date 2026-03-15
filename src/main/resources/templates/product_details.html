@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="https://www.thymeleaf.org/"
+      th:replace="base::Layout(~{::section},'Product Details')">
+
+<section class="max-w-6xl mx-auto px-6 py-16 bg-slate-50">
+
+   
+    <div class="bg-white rounded-3xl border border-slate-200 
+                shadow-lg p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+
+       
+        <div class="flex justify-center items-center 
+                    bg-slate-50 rounded-2xl p-8">
+            <img th:src="@{/uploads/products/{img}(img=${product.image})}"
+                 alt="Product Image"
+                 class="max-h-96 object-contain transition hover:scale-105">
+        </div>
+
+     
+        <div>
+
+            <h2 class="text-3xl font-extrabold text-slate-900"
+                th:text="${product.name}">
+            </h2>
+
+           
+            <div class="mt-6 flex items-center gap-4">
+
+                
+                <span class="text-3xl font-bold text-slate-900">
+                    ₹ <span th:text="${product.price - (product.price * product.discount / 100)}"></span>
+                </span>
+
+                <span class="text-slate-400 line-through"
+                      th:if="${product.discount > 0}">
+                    ₹<span th:text="${product.price}"></span>
+                </span>
+
+              
+                <span class="text-emerald-600 font-semibold"
+                      th:if="${product.discount > 0}">
+                    <span th:text="${product.discount}"></span>% OFF
+                </span>
+
+            </div>
+
+            <div class="mt-4 space-y-2 text-slate-600">
+                <p class="text-emerald-600 font-medium">
+                    ✓ In Stock
+                </p>
+                <p>
+                    Free delivery by <span class="font-semibold">Tomorrow</span>
+                </p>
+            </div>
+
+           
+            <div class="mt-8 flex flex-wrap gap-4">
+
+        
+<form th:action="@{/cart/buy-now}" method="post" 
+      th:if="${product.stock > 0}">
+    <input type="hidden" name="productId" th:value="${product.id}">
+    <button type="submit"
+            class="bg-indigo-600 hover:bg-indigo-700 
+                   text-white px-6 py-3 rounded-xl
+                   font-semibold shadow-md hover:shadow-lg transition">
+        Buy Now
+    </button>
+</form>
+
+<a th:if="${product.stock > 0}"
+   th:href="@{/add-to-cart/{id}(id=${product.id})}"
+   class="px-6 py-3 rounded-xl font-semibold
+          border border-indigo-600 text-indigo-600
+          hover:bg-indigo-600 hover:text-white
+          transition">
+    Add to Cart
+</a>
+
+
+<button th:if="${product.stock <= 0}"
+        class="px-6 py-3 rounded-xl font-semibold
+               bg-gray-400 text-white cursor-not-allowed"
+        disabled>
+    Out of Stock
+</button>
+
+
+                <a th:href="@{/home}"
+                   class="px-6 py-3 rounded-xl font-semibold
+                          border border-slate-300 text-slate-700
+                          hover:bg-slate-100 transition">
+                    Back
+                </a>
+
+            </div>
+
+            <div class="mt-10">
+                <h5 class="text-lg font-semibold text-slate-900 mb-4">
+                    Highlights
+                </h5>
+                <ul class="space-y-2 text-slate-600">
+                    <li>✔ Premium build quality</li>
+                    <li>✔ High-performance processor</li>
+                    <li>✔ Long battery life</li>
+                    <li>✔ Latest OS support</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+
+   
+    <div class="bg-white rounded-3xl border border-slate-200
+                shadow-md p-8 mt-12">
+        <h4 class="text-xl font-semibold text-slate-900 mb-4">
+            Product Description
+        </h4>
+        <p class="text-slate-600 leading-relaxed"
+           th:text="${product.description}">
+        </p>
+    </div>
+
+
+   
+    <div class="bg-white rounded-3xl border border-slate-200
+                shadow-md p-8 mt-12">
+        <h4 class="text-xl font-semibold text-slate-900 mb-6">
+            Customer Reviews
+        </h4>
+
+        <div th:if="${#lists.isEmpty(reviews)}">
+            <p class="text-slate-500">No reviews yet.</p>
+        </div>
+
+        <div th:each="review : ${reviews}" 
+             class="border-b border-slate-200 pb-4 mb-4">
+
+            <div class="text-amber-400 mb-1"
+                 th:text="${'★'.repeat(review.rating)}"></div>
+
+            <p class="font-medium text-slate-800"
+               th:text="${review.comment}"></p>
+
+            <p class="text-sm text-slate-500"
+               th:text="${review.user.username} + ' • ' + ${#temporals.format(review.createdAt, 'dd MMM yyyy')}">
+            </p>
+        </div>
+    </div>
+
+
+    <div class="bg-white rounded-3xl border border-slate-200
+                shadow-md p-8 mt-12">
+
+        <h4 class="text-xl font-semibold text-slate-900 mb-6">
+            Write a Review
+        </h4>
+<div th:if="${canReview}">
+    <form th:action="@{/review/add}" method="post">
+
+            <input type="hidden" name="productId" th:value="${product.id}" />
+
+            <label class="block font-semibold mb-2 text-slate-700">
+                Your Rating
+            </label>
+
+            <select name="rating"
+                    class="border border-slate-300 rounded-xl px-4 py-2 mb-4 w-full focus:ring-2 focus:ring-indigo-400"
+                    required>
+                <option value="">Select</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Average</option>
+                <option value="1">1 - Poor</option>
+            </select>
+
+            <label class="block font-semibold mb-2 text-slate-700">
+                Your Review
+            </label>
+
+            <textarea name="comment"
+                      class="border border-slate-300 rounded-xl px-4 py-2 w-full focus:ring-2 focus:ring-indigo-400"
+                      rows="3"
+                      required></textarea>
+
+            <button type="submit"
+                    class="mt-4 bg-indigo-600 hover:bg-indigo-700
+                           text-white px-6 py-3 rounded-xl
+                           font-semibold shadow-md transition">
+                Submit Review
+            </button>
+
+        </form>
+        </div>
+        <p th:if="${!canReview}" class="text-slate-500">
+    You can review this product only after purchasing and receiving it.
+</p>
+    </div>
+
+</section>
+</html>

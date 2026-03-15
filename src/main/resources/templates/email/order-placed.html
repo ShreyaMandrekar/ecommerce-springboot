@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body style="font-family:Arial; background:#f4f4f4; padding:20px;">
+
+<div style="max-width:600px; margin:auto; background:white; padding:20px; border-radius:8px;">
+
+    <h2 style="color:#2c3e50;">Order Confirmation 🎉</h2>
+
+    <p>Hello <strong th:text="${username}"></strong>,</p>
+
+    <p>
+        Your order <strong>#<span th:text="${orderId}"></span></strong>
+        has been placed successfully.
+    </p>
+
+    <h3>Order Summary</h3>
+
+    <table width="100%">
+        <tr th:each="item : ${items}">
+            <td>
+                <strong th:text="${item.productName}"></strong><br>
+                Qty: <span th:text="${item.quantity}"></span>
+            </td>
+            <td style="text-align:right;">
+                ₹<span th:text="${item.unitPrice}"></span>
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <p><strong>Total Amount:</strong> ₹<span th:text="${totalAmount}"></span></p>
+    <p><strong>Payment Mode:</strong> <span th:text="${paymentMode}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${status}"></span></p>
+
+</div>
+
+</body>
+</html>

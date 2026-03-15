@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="admin/baseadmin :: layout(~{::section})">
+
+<section>
+	<div>
+
+		<h2 class="text-2xl font-bold mb-6">Products</h2>
+
+		<div class="bg-white shadow rounded p-4 overflow-x-auto">
+
+			<div class="flex justify-between items-center mb-4">
+				<h2 class="text-xl font-bold">Products</h2>
+
+				<a th:href="@{/admin/product/add}"
+					class="bg-green-600 text-white px-3 py-1 rounded"> + Add
+					Product </a>
+			</div>
+
+			<table class="min-w-full border text-sm">
+				<thead class="bg-gray-100">
+					<tr>
+						<th class="p-2 border">ID</th>
+						<th class="p-2 border">Name</th>
+						<th class="p-2 border">Category</th>
+						<th class="p-2 border">Price</th>
+						<th class="p-2 border">Stock</th>
+						<th class="p-2 border">Status</th>
+						<th class="p-2 border">Image</th>
+						<th class="p-2 border">Actions</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="p : ${products}">
+						<td class="p-2 border" th:text="${p.id}"></td>
+						<td class="p-2 border" th:text="${p.name}"></td>
+						<td class="p-2 border" th:text="${p.category.name}"></td>
+						<td class="p-2 border">₹ <span th:text="${p.price}"></span></td>
+						<td class="p-2 border" th:text="${p.stock}"></td>
+
+						
+						<td class="p-2 border"><span th:if="${p.active}"
+							class="text-green-600 font-semibold"> Active </span> <span
+							th:if="${!p.active}" class="text-red-600 font-semibold">
+								Inactive </span></td>
+
+						<td class="p-2 border"><img
+							th:src="@{'/uploads/products/' + ${p.image}}"
+							class="w-16 h-16 object-cover rounded" /></td>
+
+						<td class="p-2 border space-x-2"><a
+							th:href="@{/admin/product/edit/{id}(id=${p.id})}"
+							class="px-3 py-1 bg-blue-600 text-white rounded"> Edit </a>
+
+							<form th:action="@{/admin/product/toggle/{id}(id=${p.id})}"
+								method="post" class="inline">
+								<button th:if="${p.active}"
+									class="bg-yellow-500 text-white px-3 py-1 rounded">
+									Deactivate</button>
+
+								<button th:if="${!p.active}"
+									class="bg-green-600 text-white px-3 py-1 rounded">
+									Activate</button>
+							</form></td>
+					</tr>
+				</tbody>
+
+			</table>
+
+		</div>
+
+	</div>
+</section>
+</html>

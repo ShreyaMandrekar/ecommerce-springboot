@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="base::Layout(~{::section},'Checkout')">
+
+<section class="min-h-screen bg-slate-50 py-16">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold text-slate-900">
+                Secure Checkout
+            </h2>
+            <p class="text-slate-500 mt-2">
+                Choose your delivery address to complete the order.
+            </p>
+        </div>
+
+        <form th:action="@{/order/place}" method="post"
+      class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+   
+    <div class="lg:col-span-2">
+
+       
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-semibold text-slate-800">
+                Select Delivery Address
+            </h3>
+
+            <a href="/addresses/add"
+               class="text-sm font-medium text-indigo-600
+                      hover:text-indigo-800 hover:underline">
+                + Add New Address
+            </a>
+        </div>
+
+        
+        <div class="space-y-5">
+
+            <label th:each="address : ${addresses}"
+                   class="block cursor-pointer">
+
+                <input type="radio"
+                       name="addressId"
+                       th:value="${address.id}"
+                       required
+                       class="peer hidden">
+
+                <div class="border border-slate-200 bg-white
+                            rounded-2xl p-5 shadow-sm
+                            transition-all duration-200
+                            peer-checked:border-indigo-600
+                            peer-checked:ring-2
+                            peer-checked:ring-indigo-200
+                            hover:shadow-md">
+
+                    <p class="font-semibold text-slate-900"
+                       th:text="${address.fullName}"></p>
+
+                    <p class="text-slate-600 text-sm mt-1"
+                       th:text="${address.addressLine1}"></p>
+
+                    <p class="text-slate-600 text-sm"
+                       th:text="${address.addressLine2}"></p>
+
+                    <p class="text-slate-600 text-sm">
+                        <span th:text="${address.city}"></span>,
+                        <span th:text="${address.state}"></span> -
+                        <span th:text="${address.pincode}"></span>
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-2"
+                       th:text="${address.phone}"></p>
+
+                </div>
+            </label>
+
+        </div>
+
+    </div>
+
+   
+    <div class="bg-white border border-slate-200
+                rounded-3xl shadow-md p-8 h-fit">
+
+        <h4 class="text-lg font-semibold text-slate-900 mb-4">
+            Order Confirmation
+        </h4>
+
+        <p class="text-sm text-slate-600 mb-6">
+            Your order will be delivered to the selected address.
+            Please review carefully before placing the order.
+        </p>
+
+        <div class="bg-emerald-50 border border-emerald-200
+                    text-emerald-700 p-4 rounded-xl text-sm mb-6">
+            Secure checkout • Safe payment • Fast delivery
+        </div>
+
+				<div class="mb-6">
+					<h4 class="text-lg font-semibold mb-3">Select Payment Method</h4>
+
+					<label class="block mb-2"> <input type="radio"
+						name="paymentMode" value="COD" required> Cash on Delivery
+					</label> <label class="block"> <input type="radio"
+						name="paymentMode" value="ONLINE" required> Online Payment
+					</label>
+				</div>
+
+				<button type="submit"
+                class="w-full bg-indigo-600
+                       hover:bg-indigo-700
+                       text-white py-3 rounded-xl
+                       font-semibold text-lg
+                       shadow-md transition">
+            Place Order
+        </button>
+
+        <a href="/cart"
+           class="block text-center text-sm text-slate-500
+                  mt-4 hover:underline">
+            ← Back to Cart
+        </a>
+
+    </div>
+
+</form>
+  
+</section>
+
+</html>

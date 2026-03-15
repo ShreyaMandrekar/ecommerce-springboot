@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<h2>Processing Payment...</h2>
+
+<input type="hidden" id="addressId" th:value="${addressId}">
+
+<script th:inline="javascript">
+
+const addressId = document.getElementById("addressId").value;
+
+fetch('/order/create-razorpay-order?addressId=' + addressId, {
+    method: 'POST'
+})
+.then(response => response.json())
+.then(data => {
+
+    var options = {
+        "key": data.key,
+        "amount": data.amount,
+        "currency": "INR",
+        "name": "Your Store",
+        "description": "Order Payment",
+        "order_id": data.orderId,
+
+      
+        "handler": function (response) {
+
+            fetch('/order/verify-payment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    razorpayOrderId: response.razorpay_order_id,
+                    razorpayPaymentId: response.razorpay_payment_id,
+                    razorpaySignature: response.razorpay_signature,
+                    addressId: addressId
+                })
+            })
+            .then(res => res.text())
+            .then(result => {
+                window.location.href = result;
+            });
+        },
+
+       
+        "modal": {
+            "ondismiss": function () {
+
+                fetch('/order/payment-failed', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        razorpayOrderId: data.orderId
+                    })
+                })
+                .then(() => {
+                    window.location.href =  "/order/payment-failed-page";
+                });
+            }
+        }
+    };
+
+    var rzp = new Razorpay(options);
+
+    
+    rzp.on('payment.failed', function (response) {
+
+        fetch('/order/payment-failed', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                razorpayOrderId: data.orderId
+            })
+        })
+        .then(() => {
+            window.location.href = "payment-failed-page";
+        });
+    });
+
+    rzp.open();
+});
+
+</script>
+
+</body>
+</html>

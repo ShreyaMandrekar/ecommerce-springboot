@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body style="font-family:Arial; background:#f4f4f4; padding:20px;">
+
+<div style="max-width:600px; margin:auto; background:white; padding:20px; border-radius:8px;">
+
+    <h2 style="color:#e74c3c;">Order Cancelled ❌</h2>
+
+    <p>Hello <strong th:text="${username}"></strong>,</p>
+
+    <p>
+        Your order <strong>#<span th:text="${orderId}"></span></strong>
+        has been cancelled.
+    </p>
+
+    <h3>Cancelled Items</h3>
+
+    <ul>
+        <li th:each="item : ${items}">
+            <strong th:text="${item.productName}"></strong>
+            (Qty: <span th:text="${item.quantity}"></span>)
+        </li>
+    </ul>
+
+    <p>If this was not intended, please contact support immediately.</p>
+
+</div>
+
+</body>
+</html>

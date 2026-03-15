@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="admin/baseadmin :: layout(~{::section})">
+
+<section>
+
+    <h2 class="text-2xl font-bold mb-6">Contact Messages</h2>
+
+    <div class="bg-white p-6 rounded shadow overflow-x-auto">
+
+        <table class="min-w-full text-sm">
+
+            <thead class="border-b">
+                <tr class="text-left text-gray-600">
+                    <th class="py-2">Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="msg : ${messages}"
+                    class="border-b hover:bg-gray-50 transition">
+
+                    <td class="py-3" th:text="${msg.name}"></td>
+                    <td th:text="${msg.email}"></td>
+                    <td th:text="${msg.subject}"></td>
+
+                    <td>
+                        <span th:if="${msg.status == 'NEW'}"
+                              class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700">
+                            NEW
+                        </span>
+
+                        <span th:if="${msg.status == 'RESOLVED'}"
+                              class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700">
+                            RESOLVED
+                        </span>
+                    </td>
+
+                    <td>
+                        <form th:if="${msg.status == 'NEW'}"
+                              th:action="@{/admin/contact/resolve/{id}(id=${msg.id})}"
+                              method="post">
+
+                            <button type="submit"
+                                    class="bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition text-xs">
+                                Mark Resolved
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="base::Layout(~{::section}, 'My Addresses')">
+
+<section class="min-h-screen bg-slate-50 py-16">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-800">
+                    My Addresses
+                </h2>
+                <p class="text-slate-500 text-sm mt-1">
+                    Manage your saved delivery locations.
+                </p>
+            </div>
+
+            <a href="/addresses/add"
+               class="bg-indigo-600 text-white px-6 py-3 rounded-xl
+                      font-semibold shadow-md
+                      hover:bg-indigo-700 transition">
+                + Add Address
+            </a>
+        </div>
+
+       
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div th:each="addr : ${addresses}"
+                 class="bg-white border border-slate-200
+                        rounded-2xl p-6 shadow-sm
+                        hover:shadow-lg transition duration-200">
+
+                
+                <div class="flex justify-between items-start mb-3">
+
+                    <h3 class="font-semibold text-lg text-slate-900"
+                        th:text="${addr.fullName}">
+                    </h3>
+
+                    <span th:if="${addr.defaultAddress}"
+                          class="text-xs bg-emerald-100 text-emerald-700
+                                 px-3 py-1 rounded-full font-medium">
+                        Default
+                    </span>
+
+                </div>
+
+                
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    <span th:text="${addr.addressLine1}"></span><br>
+                    <span th:text="${addr.city}"></span>,
+                    <span th:text="${addr.pincode}"></span>
+                </p>
+
+                <p class="text-sm text-slate-500 mt-2"
+                   th:text="${addr.phone}">
+                </p>
+
+                <div class="border-t border-slate-200 my-4"></div>
+
+              
+                <div class="flex justify-between items-center text-sm font-medium">
+
+                    <a th:href="@{/addresses/edit/{id}(id=${addr.id})}"
+                       class="text-indigo-600 hover:text-indigo-800 transition">
+                        Edit
+                    </a>
+
+                    <a th:href="@{/addresses/delete/{id}(id=${addr.id})}"
+                       class="text-red-600 hover:text-red-700 transition"
+                       onclick="return confirm('Delete this address?')">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</html>

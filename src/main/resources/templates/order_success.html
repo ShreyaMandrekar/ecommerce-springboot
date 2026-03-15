@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="base::Layout(~{::section}, 'Order Success')">
+
+<section class="min-h-screen bg-slate-50 flex items-center justify-center py-16">
+
+    <div class="max-w-2xl w-full bg-white border border-slate-200 
+                rounded-2xl shadow-sm p-10 text-center">
+
+      
+        <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center
+                    rounded-full bg-green-100">
+            <span class="text-3xl">✅</span>
+        </div>
+
+        
+        <h1 class="text-2xl font-bold text-slate-800 mb-3">
+            Order Placed Successfully
+        </h1>
+
+        <p class="text-slate-500 mb-8">
+            Thank you for your purchase. Your order has been confirmed.
+        </p>
+
+        
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8 text-left">
+
+            <div class="flex justify-between mb-3">
+                <span class="text-slate-500 text-sm">Order ID</span>
+                <span class="font-semibold text-slate-800"
+                      th:text="${order.id}"></span>
+            </div>
+
+            <div class="flex justify-between mb-3">
+                <span class="text-slate-500 text-sm">Total Amount</span>
+                <span class="font-semibold text-green-600">
+                    ₹<span th:text="${order.totalAmount}"></span>
+                </span>
+            </div>
+
+            <div class="flex justify-between">
+                <span class="text-slate-500 text-sm">Status</span>
+                <span class="font-semibold text-indigo-600"
+                      th:text="${order.status}"></span>
+            </div>
+
+        </div>
+
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+
+            <a th:href="@{/order/details/{id}(id=${order.id})}"
+               class="px-6 py-3 bg-indigo-600 text-white text-sm font-semibold
+                      rounded-xl hover:bg-indigo-700 transition duration-200 shadow-sm">
+                View Order Details
+            </a>
+
+            <a href="/"
+               class="px-6 py-3 bg-slate-200 text-slate-700 text-sm font-semibold
+                      rounded-xl hover:bg-slate-300 transition duration-200">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</html>

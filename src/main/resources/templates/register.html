@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="https://www.thymeleaf.org/"
+      th:replace="auth-base::AuthLayout(~{::section},'Register')">
+
+<section class="flex items-center justify-center min-h-screen px-4">
+
+    <div class="w-full max-w-md">
+
+        <div class="relative bg-white
+                    rounded-2xl
+                    p-10
+                    border border-slate-200
+                    shadow-[0_25px_70px_-15px_rgba(79,70,229,0.35)]">
+
+      
+            <div class="absolute top-0 left-1/2 -translate-x-1/2
+                        w-40 h-2 bg-indigo-500/40 blur-xl rounded-full">
+            </div>
+
+            <h2 class="text-3xl font-bold mb-2 text-center text-slate-800">
+                Create Account
+            </h2>
+
+            <p class="text-center text-sm text-slate-500 mb-8">
+                Join and start shopping
+            </p>
+
+            <p th:if="${error}"
+               class="mb-4 text-red-600 bg-red-50 border border-red-200
+                      px-4 py-2 rounded-md text-sm text-center"
+               th:text="${error}">
+            </p>
+
+            <form th:action="@{/adduser}" method="post" class="space-y-6">
+
+                <input type="text"
+                       name="username"
+                       pattern="[A-Za-z]+"
+                       title="Username must contain only letters"
+                       required
+                       placeholder="Username"
+                       class="w-full px-4 py-3 rounded-lg
+                              bg-slate-50 border border-slate-200
+                              placeholder-slate-400 text-slate-800
+                              focus:outline-none
+                              focus:border-indigo-500
+                              focus:ring-2 focus:ring-indigo-500/40
+                              transition">
+
+                <input type="email"
+                       name="email"
+                       required
+                       placeholder="Email"
+                       class="w-full px-4 py-3 rounded-lg
+                              bg-slate-50 border border-slate-200
+                              placeholder-slate-400 text-slate-800
+                              focus:outline-none
+                              focus:border-indigo-500
+                              focus:ring-2 focus:ring-indigo-500/40
+                              transition">
+
+                <input  type="tel" name="phone"
+                        pattern="[0-9]{10}"
+                        title="Phone number must be 10 digits"
+                       placeholder="Phone"
+                       class="w-full px-4 py-3 rounded-lg
+                              bg-slate-50 border border-slate-200
+                              placeholder-slate-400 text-slate-800
+                              focus:outline-none
+                              focus:border-indigo-500
+                              focus:ring-2 focus:ring-indigo-500/40
+                              transition">
+
+                <div class="relative">
+                    <input type="password"
+                           name="password"
+                           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#]).{8,}$"
+                           title="Password must contain at least 8 characters, including uppercase, lowercase, number and special character"
+                           id="regPassword"
+                           required
+                           placeholder="Password"
+                           class="w-full px-4 py-3 rounded-lg
+                                  bg-slate-50 border border-slate-200
+                                  placeholder-slate-400 text-slate-800
+                                  focus:outline-none
+                                  focus:border-indigo-500
+                                  focus:ring-2 focus:ring-indigo-500/40
+                                  transition">
+
+                    <button type="button"
+                            onclick="toggleRegPassword()"
+                            class="absolute right-4 top-3 text-sm text-slate-500 hover:text-indigo-600 transition">
+                        Show
+                    </button>
+                </div>
+
+                <button type="submit"
+                        class="w-full
+                               bg-gradient-to-r from-indigo-600 to-indigo-700
+                               hover:from-indigo-700 hover:to-indigo-800
+                               text-white font-semibold py-3 rounded-lg
+                               shadow-[0_10px_30px_rgba(79,70,229,0.45)]
+                               hover:shadow-[0_15px_40px_rgba(79,70,229,0.55)]
+                               hover:-translate-y-0.5
+                               transition-all duration-200">
+                    Register
+                </button>
+
+            </form>
+
+            <div class="mt-6 text-center text-sm text-slate-600">
+                Already have an account?
+                <a href="/login"
+                   class="font-semibold text-indigo-600 hover:text-indigo-700 transition">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</html>
